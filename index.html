@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Início | Dizitaliza Barber</title>
+    <style>
+        :root {
+            --cor-principal: #0a0a0b;
+            --cor-secundaria: #141416;
+            --cor-ouro: #d4af37;
+            --cor-ouro-claro: #f3e5ab;
+            --cor-texto: #e4e4e7;
+            --cor-texto-mutado: #a1a1aa;
+            --transicao: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { background-color: var(--cor-principal); color: var(--cor-texto); overflow-x: hidden; }
+        
+        .cabecalho { display: flex; justify-content: space-between; align-items: center; padding: 20px 8%; background-color: rgba(10, 10, 11, 0.95); backdrop-filter: blur(10px); position: fixed; top: 0; width: 100%; z-index: 1000; border-bottom: 1px solid rgba(212, 175, 55, 0.1); }
+        .logo h2 { font-size: 1.5rem; color: white; font-weight: 700; }
+        .logo h2 span { color: var(--cor-ouro); }
+        .menu { display: flex; align-items: center; gap: 30px; }
+        .menu a { color: var(--cor-texto); text-decoration: none; font-size: 0.95rem; font-weight: 500; }
+        .menu a:hover { color: var(--cor-ouro); }
+        .btn-menu-wpp { border: 1px solid var(--cor-ouro); color: var(--cor-ouro) !important; padding: 8px 18px; border-radius: 50px; text-decoration: none; font-weight: 600 !important; }
+        .btn-menu-wpp:hover { background-color: var(--cor-ouro); color: var(--cor-principal) !important; }
+        
+        .hero { position: relative; height: 100vh; display: flex; align-items: center; padding: 0 8%; background-image: url('https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=1920&q=80'); background-size: cover; background-position: center; }
+        .hero-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(to right, rgba(10,10,11,0.95) 30%, rgba(10,10,11,0.6) 100%); z-index: 1; }
+        .hero-conteudo { position: relative; z-index: 2; max-width: 600px; }
+        .badge-atendimento { color: var(--cor-ouro); background-color: rgba(212, 175, 55, 0.1); border: 1px solid rgba(212, 175, 55, 0.2); padding: 6px 14px; border-radius: 50px; font-size: 0.8rem; text-transform: uppercase; font-weight: 600; }
+        .hero-conteudo h1 { font-size: 3rem; margin: 20px 0; color: white; line-height: 1.2; }
+        .hero-conteudo h1 span { color: var(--cor-ouro); }
+        .hero-conteudo p { color: var(--cor-texto-mutado); font-size: 1.05rem; margin-bottom: 35px; line-height: 1.6; }
+        .hero-botoes { display: flex; gap: 15px; }
+        .btn-primario, .btn-secundario { padding: 14px 28px; border-radius: 6px; text-decoration: none; font-weight: 600; transition: var(--transicao); }
+        .btn-primario { background-color: var(--cor-ouro); color: var(--cor-principal); }
+        .btn-primario:hover { background-color: var(--cor-ouro-claro); }
+        .btn-secundario { border: 1px solid #3f3f46; color: white; }
+        .btn-secundario:hover { background-color: rgba(255,255,255,0.05); }
+
+        @media (max-width: 850px) { .menu { display: none; } .hero { text-align: center; justify-content: center; } .hero-conteudo h1 { font-size: 2.2rem; } .hero-botoes { justify-content: center; } }
+    </style>
+</head>
+<body>
+
+<header class="cabecalho">
+    <div class="logo">
+        <h2>Dizitaliza<span>Barber</span></h2>
+    </div>
+    <nav class="menu">
+        <a href="index.html">Início</a>
+        <a href="servicos.html">Serviços</a>
+        <a href="profissionais.html">Profissionais</a>
+        <a href="cadastro.html">Cadastrar Barbearia</a>
+        <a href="agendar.html" class="btn-menu-wpp">Agendar Agora</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-conteudo">
+        <span class="badge-atendimento">Atendimento Presencial em Piraquara - PR</span>
+        <h1>Estilo, Tradição e <br><span>Alta Performance</span></h1>
+        <p>Muito mais que um corte. Uma experiência de autocuidado exclusiva para o homem moderno, combinando técnicas clássicas e as últimas tendências.</p>
+        <div class="hero-botoes">
+            <a href="servicos.html" class="btn-primario">Ver Serviços</a>
+            <a href="cadastro.html" class="btn-secundario">Área de Parcerias</a>
+        </div>
+    </div>
+</section>
+
+</body>
+</html>

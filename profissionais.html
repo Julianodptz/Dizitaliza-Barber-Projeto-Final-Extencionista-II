@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profissionais | Dizitaliza Barber</title>
+    <style>
+        :root {
+            --cor-principal: #0a0a0b;
+            --cor-secundaria: #141416;
+            --cor-ouro: #d4af37;
+            --cor-texto: #e4e4e7;
+            --cor-texto-mutado: #a1a1aa;
+            --wpp-color: #25d366;
+            --transicao: all 0.3s ease;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { background-color: var(--cor-principal); color: var(--cor-texto); padding-top: 100px; }
+        
+        /* NAVBAR COMPARTILHADA */
+        .cabecalho { display: flex; justify-content: space-between; align-items: center; padding: 20px 8%; background-color: rgba(10, 10, 11, 0.95); backdrop-filter: blur(10px); position: fixed; top: 0; width: 100%; z-index: 1000; border-bottom: 1px solid rgba(212, 175, 55, 0.1); }
+        .logo h2 { font-size: 1.5rem; color: white; font-weight: 700; }
+        .logo h2 span { color: var(--cor-ouro); }
+        .menu { display: flex; align-items: center; gap: 30px; }
+        .menu a { color: var(--cor-texto); text-decoration: none; font-size: 0.95rem; }
+        .btn-menu-wpp { border: 1px solid var(--cor-ouro); color: var(--cor-ouro) !important; padding: 8px 18px; border-radius: 50px; text-decoration: none; }
+
+        /* SEÇÃO CONTAINER */
+        .secao-container { padding: 60px 8%; }
+        .titulo-bloco { text-align: center; margin-bottom: 50px; }
+        .titulo-bloco h2 { font-size: 2rem; color: white; }
+        .titulo-bloco h2::after { content: ''; display: block; width: 50px; height: 2px; background-color: var(--cor-ouro); margin: 10px auto 0 auto; }
+        .titulo-bloco p { color: var(--cor-texto-mutado); margin-top: 10px; }
+
+        /* GRID MULTI-COLUNAS */
+        .grid-profissionais { display: grid; grid-template-columns: repeat(auto-fit, minmax(450px, 1fr)); gap: 30px; max-width: 1400px; margin: 0 auto; }
+        .perfil-barbeiro { display: flex; align-items: center; background-color: var(--cor-secundaria); border-radius: 12px; border: 1px solid #1f1f23; overflow: hidden; transition: var(--transicao); }
+        .perfil-barbeiro:hover { border-color: var(--cor-ouro); transform: translateY(-3px); }
+        
+        .area-logo-barbearia { width: 30%; align-self: stretch; background-color: #1a1a1e; display: flex; align-items: center; justify-content: center; padding: 20px; min-height: 220px; }
+        .area-logo-barbearia svg { width: 60px; height: 60px; fill: var(--cor-ouro); opacity: 0.7; }
+        
+        .dados-perfil { width: 70%; padding: 25px; }
+        .badge-local { background-color: #27272a; color: white; font-size: 0.7rem; padding: 4px 10px; border-radius: 4px; font-weight: 600; text-transform: uppercase; }
+        .dados-perfil h3 { font-size: 1.25rem; margin: 12px 0 6px 0; color: white; }
+        .dados-perfil p { color: var(--cor-texto-mutado); line-height: 1.5; margin-bottom: 15px; font-size: 0.85rem; height: 38px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+        
+        .links-sociais { display: flex; gap: 10px; }
+        .social-btn { flex: 1; text-align: center; padding: 8px 0; border-radius: 4px; text-decoration: none; font-weight: 600; font-size: 0.8rem; color: white; transition: opacity 0.2s; }
+        .social-btn:hover { opacity: 0.9; }
+        .instagram-color { background-color: #e1306c; }
+        .whatsapp-color { background-color: var(--wpp-color); }
+
+        .bloco-avaliacao { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; background-color: rgba(255, 255, 255, 0.02); padding: 4px 10px; border-radius: 4px; border: 1px solid rgba(212, 175, 55, 0.05); width: fit-content; }
+        .estrelas { color: var(--cor-ouro); font-size: 0.85rem; }
+        .nota-numero { font-weight: 700; color: white; font-size: 0.85rem; }
+        .total-votos { color: var(--cor-texto-mutado); font-size: 0.75rem; }
+
+        @media (max-width: 1024px) { .grid-profissionais { grid-template-columns: 1fr; } }
+        @media (max-width: 600px) { .perfil-barbeiro { flex-direction: column; } .area-logo-barbearia { width: 100%; min-height: 120px; } .dados-perfil { width: 100%; } .dados-perfil p { height: auto; -webkit-line-clamp: unset; } }
+    </style>
+</head>
+<body>
+
+<header class="cabecalho">
+    <div class="logo">
+        <h2>Dizitaliza<span>Barber</span></h2>
+    </div>
+    <nav class="menu">
+        <a href="index.html">Início</a>
+        <a href="servicos.html">Serviços</a>
+        <a href="profissionais.html">Profissionais</a>
+        <a href="cadastro.html">Cadastrar Barbearia</a>
+        <a href="agendar.html" class="btn-menu-wpp">Agendar Agora</a>
+    </nav>
+</header>
+
+<section class="secao-container">
+    <div class="titulo-bloco">
+        <h2>Barbeiros Locais</h2>
+        <p>Consulte a lista profissionais na região de Piraquara - PR</p>
+    </div>
+
+    <div class="grid-profissionais">
+        
+        <!-- PROFISSIONAL 1 -->
+        <div class="perfil-barbeiro">
+            <div class="area-logo-barbearia"><svg viewBox="0 0 24 24"><path d="M19 3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2s2-.9 2-2V5c0-1.1-.9-2-2-2m-4 4H3v2h12V7Z"/></svg></div>
+            <div class="dados-perfil">
+                <span class="badge-local">Centro</span>
+                <h3>Juliano Gabriel </h3>
+                <div class="bloco-avaliacao"><div class="estrelas">★★★★★</div><span class="nota-numero">5.0</span><span class="total-votos">(142)</span></div>
+                <p>Especialista em visagismo avançado, cortes clássicos e barboterapia tradicional.</p>
+                <div class="links-sociais">
+                    <a href="https://instagram.com" target="_blank" class="social-btn instagram-color">Instagram</a>
+                    <a href="https://wa.me/5541999999999" target="_blank" class="social-btn whatsapp-color">WhatsApp</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- PROFISSIONAL 2 -->
+        <div class="perfil-barbeiro">
+            <div class="area-logo-barbearia"><svg viewBox="0 0 24 24"><path d="M19 3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2s2-.9 2-2V5c0-1.1-.9-2-2-2m-4 4H3v2h12V7Z"/></svg></div>
+            <div class="dados-perfil">
+                <span class="badge-local">Guarituba</span>
+                <h3>Carlos Andrade</h3>
+                <div class="bloco-avaliacao"><div class="estrelas">★★★★★</div><span class="nota-numero">4.9</span><span class="total-votos">(96)</span></div>
+                <p>Especialista em texturização capilar, tinturas modernas e reflexos alinhados de alta performance.</p>
+                <div class="links-sociais">
+                    <a href="https://instagram.com" target="_blank" class="social-btn instagram-color">Instagram</a>
+                    <a href="https://wa.me/5541999999999" target="_blank" class="social-btn whatsapp-color">WhatsApp</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- PROFISSIONAL 3 -->
+        <div class="perfil-barbeiro">
+            <div class="area-logo-barbearia"><svg viewBox="0 0 24 24"><path d="M19 3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2s2-.9 2-2V5c0-1.1-.9-2-2-2m-4 4H3v2h12V7Z"/></svg></div>
+            <div class="dados-perfil">
+                <span class="badge-local">Vila Macedo</span>
+                <h3>Lucas "Barba" Rocha</h3>
+                <div class="bloco-avaliacao"><div class="estrelas">★★★★★</div><span class="nota-numero">4.8</span><span class="total-votos">(112)</span></div>
+                <p>Referência em design de barbas longas na navalha e aplicação de terapia com toalhas quentes.</p>
+                <div class="links-sociais">
+                    <a href="https://instagram.com" target="_blank" class="social-btn instagram-color">Instagram</a>
+                    <a href="https://wa.me/5541999999999" target="_blank" class="social-btn whatsapp-color">WhatsApp</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- PROFISSIONAL 4 -->
+        <div class="perfil-barbeiro">
+            <div class="area-logo-barbearia"><svg viewBox="0 0 24 24"><path d="M19 3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2s2-.9 2-2V5c0-1.1-.9-2-2-2m-4 4H3v2h12V7Z"/></svg></div>
+            <div class="dados-perfil">
+                <span class="badge-local">Planta Deodoro</span>
+                <h3>Matheus Silva</h3>
+                <div class="bloco-avaliacao"><div class="estrelas">★★★★★</div><span class="nota-numero">4.9</span><span class="total-votos">(78)</span></div>
+                <p>Expert em cortes Degradê e cortes Freestyle personalizados para o público jovem.</p>
+                <div class="links-sociais">
+                    <a href="https://instagram.com" target="_blank" class="social-btn instagram-color">Instagram</a>
+                    <a href="https://wa.me/5541999999999" target="_blank" class="social-btn whatsapp-color">WhatsApp</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- PROFISSIONAL 5 -->
+        <div class="perfil-barbeiro">
+            <div class="area-logo-barbearia"><svg viewBox="0 0 24 24"><path d="M19 3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2s2-.9 2-2V5c0-1.1-.9-2-2-2m-4 4H3v2h12V7Z"/></svg></div>
+            <div class="dados-perfil">
+                <span class="badge-local">Centro</span>
+                <h3>Rodrigo Mendes</h3>
+                <div class="bloco-avaliacao"><div class="estrelas">★★★★★</div><span class="nota-numero">5.0</span><span class="total-votos">(210)</span></div>
+                <p>Mais de 10 anos de experiência com cortes sociais clássicos, tesoura e alisamentos estruturados.</p>
+                <div class="links-sociais">
+                    <a href="https://instagram.com" target="_blank" class="social-btn instagram-color">Instagram</a>
+                    <a href="https://wa.me/5541999999999" target="_blank" class="social-btn whatsapp-color">WhatsApp</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- PROFISSIONAL 6 -->
+        <div class="perfil-barbeiro">
+            <div class="area-logo-barbearia"><svg viewBox="0 0 24 24"><path d="M19 3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2s2-.9 2-2V5c0-1.1-.9-2-2-2m-4 4H3v2h12V7Z"/></svg></div>
+            <div class="dados-perfil">
+                <span class="badge-local">São Cristóvão</span>
+                <h3>Felipe Oliveira</h3>
+                <div class="bloco-avaliacao"><div class="estrelas">★★★★★</div><span class="nota-numero">4.7</span><span class="total-votos">(64)</span></div>
+                <p>Especialista em design de sobrancelhas masculinas na lâmina e alinhamento de cavanhaques.</p>
+                <div class="links-sociais">
+                    <a href="https://instagram.com" target="_blank" class="social-btn instagram-color">Instagram</a>
+                    <a href="https://wa.me/5541999999999" target="_blank" class="social-btn whatsapp-color">WhatsApp</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- PROFISSIONAL 7 -->
+        <div class="perfil-barbeiro">
+            <div class="area-logo-barbearia"><svg viewBox="0 0 24 24"><path d="M19 3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2s2-.9 2-2V5c0-1.1-.9-2-2-2m-4 4H3v2h12V7Z"/></svg></div>
+            <div class="dados-perfil">
+                <span class="badge-local">Guarituba</span>
+                <h3>Thiago Santos</h3>
+                <div class="bloco-avaliacao"><div class="estrelas">★★★★★</div><span class="nota-numero">4.9</span><span class="total-votos">(118)</span></div>
+                <p>Especialista em técnicas de tinturas completas, platinados globais e nevou de alta qualidade.</p>
+                <div class="links-sociais">
+                    <a href="https://instagram.com" target="_blank" class="social-btn instagram-color">Instagram</a>
+                    <a href="https://wa.me/5541999999999" target="_blank" class="social-btn whatsapp-color">WhatsApp</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- PROFISSIONAL 8 -->
+        <div class="perfil-barbeiro">
+            <div class="area-logo-barbearia"><svg viewBox="0 0 24 24"><path d="M19 3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2s2-.9 2-2V5c0-1.1-.9-2-2-2m-4 4H3v2h12V7Z"/></svg></div>
+            <div class="dados-perfil">
+                <span class="badge-local">Vila Macedo</span>
+                <h3>Bruno "Du Corte" Lima</h3>
+                <div class="bloco-avaliacao"><div class="estrelas">★★★★★</div><span class="nota-numero">4.8</span><span class="total-votos">(85)</span></div>
+                <p>Especialista em Mid Fade, Taper Fade e finalizações modernas com pomadas mate.</p>
+                <div class="links-sociais">
+                    <a href="https://instagram.com" target="_blank" class="social-btn instagram-color">Instagram</a>
+                    <a href="https://wa.me/5541999999999" target="_blank" class="social-btn whatsapp-color">WhatsApp</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- PROFISSIONAL 9 -->
+        <div class="perfil-barbeiro">
+            <div class="area-logo-barbearia"><svg viewBox="0 0 24 24"><path d="M19 3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2s2-.9 2-2V5c0-1.1-.9-2-2-2m-4 4H3v2h12V7Z"/></svg></div>
+            <div class="dados-perfil">
+                <span class="badge-local">Planta Deodoro</span>
+                <h3>Daniel Ferraz</h3>
+                <div class="bloco-avaliacao"><div class="estrelas">★★★★★</div><span class="nota-numero">4.6</span><span class="total-votos">(52)</span></div>
+                <p>Focado em atendimento ágil, cortes militares clássicos e manutenção de barba comercial.</p>
+                <div class="links-sociais">
+                    <a href="https://instagram.com" target="_blank" class="social-btn instagram-color">Instagram</a>
+                    <a href="https://wa.me/5541999999999" target="_blank" class="social-btn whatsapp-color">WhatsApp</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- PROFISSIONAL 10 -->
+        <div class="perfil-barbeiro">
+            <div class="area-logo-barbearia"><svg viewBox="0 0 24 24"><path d="M19 3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2s2-.9 2-2V5c0-1.1-.9-2-2-2m-4 4H3v2h12V7Z"/></svg></div>
+            <div class="dados-perfil">
+                <span class="badge-local">Centro</span>
+                <h3>Gabriel Castro</h3>
+                <div class="bloco-avaliacao"><div class="estrelas">★★★★★</div><span class="nota-numero">4.9</span><span class="total-votos">(134)</span></div>
+                <p>Especialista em visagismo de barba integrado ao estilo e corte de cabelo do cliente.</p>
+                <div class="links-sociais">
+                    <a href="https://instagram.com" target="_blank" class="social-btn instagram-color">Instagram</a>
+                    <a href="https://wa.me/5541999999999" target="_blank" class="social-btn whatsapp-color">WhatsApp</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+</body>
+</html>

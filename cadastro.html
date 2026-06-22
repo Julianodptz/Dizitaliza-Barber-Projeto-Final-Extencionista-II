@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastrar Parceiro | Dizitaliza Barber</title>
+    <style>
+        :root {
+            --cor-principal: #0a0a0b;
+            --cor-secundaria: #141416;
+            --cor-ouro: #d4af37;
+            --cor-texto: #e4e4e7;
+            --cor-texto-mutado: #a1a1aa;
+            --wpp-color: #25d366;
+            --insta-color: #e1306c;
+            --appbarber-color: #ff5722;
+            --trinks-color: #9c27b0;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { background-color: var(--cor-principal); color: var(--cor-texto); padding-top: 100px; }
+        
+        .cabecalho { display: flex; justify-content: space-between; align-items: center; padding: 20px 8%; background-color: rgba(10, 10, 11, 0.95); position: fixed; top: 0; width: 100%; z-index: 1000; border-bottom: 1px solid rgba(212, 175, 55, 0.1); }
+        .logo h2 { font-size: 1.5rem; color: white; }
+        .logo h2 span { color: var(--cor-ouro); }
+        .menu { display: flex; align-items: center; gap: 30px; }
+        .menu a { color: var(--cor-texto); text-decoration: none; font-size: 0.95rem; }
+        .btn-menu-wpp { border: 1px solid var(--cor-ouro); color: var(--cor-ouro) !important; padding: 8px 18px; border-radius: 50px; text-decoration: none; }
+
+        .secao-container { padding: 60px 8%; }
+        .titulo-bloco { text-align: center; margin-bottom: 40px; }
+        .titulo-bloco h2 { font-size: 2rem; color: white; }
+        
+        .grid-apps { max-width: 1100px; margin: 0 auto 40px auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+        .card-app { background-color: var(--cor-secundaria); padding: 25px; border-radius: 12px; border: 1px solid #1f1f23; text-align: center; display: flex; flex-direction: column; justify-content: space-between; }
+        
+        .btn-app { display: inline-block; width: 100%; padding: 10px; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 0.85rem; color: white; }
+        .btn-ab { background-color: var(--appbarber-color); }
+        .btn-tk { background-color: var(--trinks-color); }
+
+        .divisor-texto { text-align: center; max-width: 1100px; margin: 0 auto 40px auto; position: relative; }
+        .divisor-texto span { background-color: var(--cor-principal); padding: 0 20px; color: var(--cor-texto-mutado); font-size: 0.85rem; position: relative; z-index: 2; }
+        .divisor-texto::before { content: ''; display: block; width: 100%; height: 1px; background-color: #27272a; position: absolute; top: 50%; left: 0; z-index: 1; }
+
+        .formulario-card { background-color: var(--cor-secundaria); border-radius: 12px; border: 1px solid #1f1f23; max-width: 850px; margin: 0 auto; display: flex; overflow: hidden; }
+        .form-info { width: 40%; padding: 40px; border-right: 1px solid #1f1f23; }
+        .form-real { width: 60%; padding: 40px; display: flex; flex-direction: column; gap: 20px; }
+        .campo-grupo { display: flex; flex-direction: column; gap: 8px; }
+        .campo-grupo input { width: 100%; background-color: var(--cor-principal); border: 1px solid #27272a; padding: 12px; border-radius: 6px; color: white; }
+        .btn-enviar-formulario { background-color: var(--cor-ouro); color: var(--cor-principal); border: none; padding: 14px; border-radius: 6px; font-weight: 600; cursor: pointer; text-decoration: none; text-align: center; display: block; }
+        
+        @media (max-width: 850px) { .grid-apps { grid-template-columns: 1fr; } .formulario-card { flex-direction: column; } .form-info, .form-real { width: 100%; } }
+    </style>
+</head>
+<body>
+
+<header class="cabecalho">
+    <div class="logo">
+        <h2>Dizitaliza<span>Barber</span></h2>
+    </div>
+    <nav class="menu">
+        <a href="index.html">Início</a>
+        <a href="servicos.html">Serviços</a>
+        <a href="profissionais.html">Profissionais</a>
+        <a href="cadastro.html">Cadastrar Barbearia</a>
+        <a href="agendar.html" class="btn-menu-wpp">Agendar Agora</a>
+    </nav>
+</header>
+
+<section class="secao-container">
+    <div class="titulo-bloco">
+        <h2>Área de Cadastro para Profissionais</h2>
+    </div>
+
+    <div class="grid-apps">
+        <div class="card-app">
+            <h3>AppBarber Pro</h3>
+            <p>Cadastre sua empresa no ecossistema do AppBarber.</p>
+            <a href="https://www.appbarber.com.br" target="_blank" class="btn-app btn-ab">Cadastrar no AppBarber</a>
+        </div>
+        <div class="card-app">
+            <h3>Trinks Empresas</h3>
+            <p>Crie sua conta corporativa de gestão no Trinks.</p>
+            <a href="https://www.trinks.com" target="_blank" class="btn-app btn-tk">Cadastrar no Trinks</a>
+        </div>
+    </div>
+
+    <div class="divisor-texto"><span>OU USE A GRAVAÇÃO LOCAL</span></div>
+
+    <div class="formulario-card">
+        <div class="form-info">
+            <h2>Vitrine Local</h2>
+            <p>Registre seu comércio no Hub front-end de Piraquara.</p>
+        </div>
+        <div class="form-real">
+            <div class="campo-grupo"><input type="text" placeholder="Nome do Estabelecimento"></div>
+            <div class="campo-grupo"><input type="tel" placeholder="WhatsApp Comercial"></div>
+            <a href="confirmacao.html" class="btn-enviar-formulario">Gravar e Finalizar</a>
+        </div>
+    </div>
+</section>
+
+</body>
+</html>

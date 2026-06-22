@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agendar Agora | Dizitaliza Barber</title>
+    <style>
+        :root {
+            --cor-principal: #0a0a0b;
+            --cor-secundaria: #141416;
+            --cor-ouro: #d4af37;
+            --cor-amarela-bg: #facc15;
+            --cor-texto-escura: #1c1917;
+            --cor-texto: #e4e4e7;
+            --cor-texto-mutado: #a1a1aa;
+            --transicao: all 0.3s ease;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { background-color: var(--cor-principal); color: var(--cor-texto); padding-top: 100px; }
+        
+        .cabecalho { display: flex; justify-content: space-between; align-items: center; padding: 20px 8%; background-color: rgba(10, 10, 11, 0.95); backdrop-filter: blur(10px); position: fixed; top: 0; width: 100%; z-index: 1000; border-bottom: 1px solid rgba(212, 175, 55, 0.1); }
+        .logo h2 { font-size: 1.5rem; color: white; font-weight: 700; }
+        .logo h2 span { color: var(--cor-ouro); }
+        .menu { display: flex; align-items: center; gap: 30px; }
+        .menu a { color: var(--cor-texto); text-decoration: none; font-size: 0.95rem; }
+        .menu a:hover { color: var(--cor-ouro); }
+        .btn-menu-wpp { border: 1px solid var(--cor-ouro); color: var(--cor-ouro) !important; padding: 8px 18px; border-radius: 50px; text-decoration: none; }
+        
+        .container-agendamento { padding: 60px 8%; max-width: 1200px; margin: 0 auto; }
+        
+        .bloco-amarelo { background-color: var(--cor-amarela-bg); border-radius: 12px; padding: 40px; color: var(--cor-texto-escura); margin-bottom: 40px; }
+        .bloco-amarelo h2 { font-size: 2rem; font-weight: 800; margin-bottom: 10px; }
+        .bloco-amarelo p { font-size: 1rem; margin-bottom: 30px; font-weight: 500; }
+        
+        .grid-plataformas { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+        .btn-plataforma { display: flex; flex-direction: column; align-items: center; justify-content: center; background-color: rgba(0, 0, 0, 0.05); border: 2px solid var(--cor-texto-escura); padding: 20px; border-radius: 8px; text-decoration: none; color: var(--cor-texto-escura); font-weight: 700; font-size: 1.1rem; text-align: center; transition: var(--transicao); }
+        .btn-plataforma:hover { background-color: var(--cor-texto-escura); color: var(--cor-amarela-bg); transform: translateY(-3px); }
+        
+        .bloco-formulario { background-color: var(--cor-secundaria); border: 1px solid #1f1f23; border-radius: 12px; padding: 40px; }
+        .bloco-formulario h3 { font-size: 1.5rem; color: white; margin-bottom: 25px; padding-bottom: 10px; border-bottom: 1px solid rgba(212, 175, 55, 0.1); }
+        
+        .grupo-campo { margin-bottom: 20px; }
+        .grupo-campo label { display: block; color: var(--cor-texto); font-size: 0.9rem; margin-bottom: 8px; }
+        .grupo-campo input, .grupo-campo select { width: 100%; padding: 12px 15px; background-color: var(--cor-principal); border: 1px solid #27272a; border-radius: 6px; color: white; }
+        
+        .btn-enviar-manual { width: 100%; padding: 15px; background-color: var(--cor-ouro); color: var(--cor-principal); border: none; border-radius: 6px; font-size: 1rem; font-weight: 700; cursor: pointer; transition: var(--transicao); text-transform: uppercase; text-align: center; text-decoration: none; display: block; }
+        .btn-enviar-manual:hover { background-color: #b7952f; transform: translateY(-2px); }
+    </style>
+</head>
+<body>
+
+<header class="cabecalho">
+    <div class="logo">
+        <h2>Dizitaliza<span>Barber</span></h2>
+    </div>
+    <nav class="menu">
+        <a href="index.html">Início</a>
+        <a href="servicos.html">Serviços</a>
+        <a href="profissionais.html">Profissionais</a>
+        <a href="cadastro.html">Cadastrar Barbearia</a>
+        <a href="agendar.html" class="btn-menu-wpp">Agendar Agora</a>
+    </nav>
+</header>
+
+<main class="container-agendamento">
+    
+    <section class="bloco-amarelo">
+        <h2>Agendar via Aplicativos Parceiros</h2>
+        <p>Escolha a sua plataforma de preferência ou sistema integrado da barbearia local:</p>
+        
+        <div class="grid-plataformas">
+            <a href="https://www.appbarber.com.br/" target="_blank" class="btn-plataforma">AppBarber</a>
+            <a href="https://www.trinks.com/" target="_blank" class="btn-plataforma">Trinks</a>
+            <a href="https://wa.me/5541999999999" target="_blank" class="btn-plataforma">WhatsApp Direto</a>
+        </div>
+    </section>
+
+    <section class="bloco-formulario">
+        <h3>Agendamento Direto (Alternativo)</h3>
+        
+        <div class="grupo-campo">
+            <label>Seu Nome Completo:</label>
+            <input type="text" placeholder="Ex: João Silva">
+        </div>
+        <div class="grupo-campo">
+            <label>Selecione o Serviço Desejado:</label>
+            <select>
+                <option value="">Selecione...</option>
+                <option value="corte">Corte Degradê</option>
+                <option value="barba">Barba de Respeito</option>
+            </select>
+        </div>
+        
+        <a href="index.html" class="btn-enviar-manual">Confirmar Agendamento</a>
+    </section>
+
+</main>
+
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Serviços | Dizitaliza Barber</title>
+    <style>
+        :root {
+            --cor-principal: #0a0a0b;
+            --cor-secundaria: #141416;
+            --cor-ouro: #d4af37;
+            --cor-texto: #e4e4e7;
+            --cor-texto-mutado: #a1a1aa;
+            --transicao: all 0.3s ease;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { background-color: var(--cor-principal); color: var(--cor-texto); padding-top: 100px; }
+        
+        /* NAVBAR COMPARTILHADA */
+        .cabecalho { display: flex; justify-content: space-between; align-items: center; padding: 20px 8%; background-color: rgba(10, 10, 11, 0.95); backdrop-filter: blur(10px); position: fixed; top: 0; width: 100%; z-index: 1000; border-bottom: 1px solid rgba(212, 175, 55, 0.1); }
+        .logo h2 { font-size: 1.5rem; color: white; font-weight: 700; }
+        .logo h2 span { color: var(--cor-ouro); }
+        .menu { display: flex; align-items: center; gap: 30px; }
+        .menu a { color: var(--cor-texto); text-decoration: none; font-size: 0.95rem; }
+        .menu a:hover { color: var(--cor-ouro); }
+        .btn-menu-wpp { border: 1px solid var(--cor-ouro); color: var(--cor-ouro) !important; padding: 8px 18px; border-radius: 50px; text-decoration: none; }
+        
+        /* GRID DE SERVIÇOS */
+        .secao-container { padding: 60px 8%; }
+        .titulo-bloco { text-align: center; margin-bottom: 50px; }
+        .titulo-bloco h2 { font-size: 2rem; color: white; margin-bottom: 10px; }
+        .titulo-bloco h2::after { content: ''; display: block; width: 50px; height: 2px; background-color: var(--cor-ouro); margin: 10px auto 0 auto; }
+        .titulo-bloco p { color: var(--cor-texto-mutado); font-size: 0.95rem; }
+        
+        .grid-servicos { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+        .card-servico { background-color: var(--cor-secundaria); border-radius: 8px; overflow: hidden; border: 1px solid #1f1f23; transition: var(--transicao); }
+        .card-servico:hover { transform: translateY(-5px); border-color: var(--cor-ouro); }
+        .card-img { height: 200px; background-size: cover; background-position: center; }
+        .card-corpo { padding: 25px; }
+        .card-corpo h3 { font-size: 1.2rem; margin-bottom: 12px; color: white; border-bottom: 1px solid rgba(212, 175, 55, 0.1); padding-bottom: 8px; }
+        .card-corpo p { color: var(--cor-texto-mutado); font-size: 0.9rem; line-height: 1.5; }
+    </style>
+</head>
+<body>
+
+<header class="cabecalho">
+    <div class="logo">
+        <h2>Dizitaliza<span>Barber</span></h2>
+    </div>
+    <nav class="menu">
+        <a href="index.html">Início</a>
+        <a href="servicos.html">Serviços</a>
+        <a href="profissionais.html">Profissionais</a>
+        <a href="cadastro.html">Cadastrar Barbearia</a>
+        <a href="agendar.html" class="btn-menu-wpp">Agendar Agora</a>
+    </nav>
+</header>
+
+<section class="secao-container">
+    <div class="titulo-bloco">
+        <h2>Catálogo de Procedimentos</h2>
+        <p>Conheça os serviços masculinos especializados oferecidos na nossa rede</p>
+    </div>
+    
+    <div class="grid-servicos">
+        <!-- 1. CORTE DEGRADÊ -->
+        <div class="card-servico">
+            <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=500&q=80');"></div>
+            <div class="card-corpo">
+                <h3>Corte Degradê</h3>
+                <p>Acabamento perfeito nas técnicas de Fade adaptado ao formato de rosto do cliente.</p>
+            </div>
+        </div>
+
+        <!-- 2. BARBA DE RESPEITO -->
+        <div class="card-servico">
+            <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1541533848490-bc8115cd6522?auto=format&fit=crop&w=500&q=80');"></div>
+            <div class="card-corpo">
+                <h3>Barba de Respeito</h3>
+                <p>Protocolo de barboterapia com aplicação de óleos, toalha quente e alinhamento na navalha.</p>
+            </div>
+        </div>
+
+        <!-- 3. TINTURA CAPILAR -->
+        <div class="card-servico">
+            <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=500&q=80');"></div>
+            <div class="card-corpo">
+                <h3>Tintura Capilar</h3>
+                <p>Coloração completa com produtos de alta performance, cobrindo platinados e tons clássicos.</p>
+            </div>
+        </div>
+
+        <!-- 4. ALISAMENTO QUÍMICO -->
+        <div class="card-servico">
+            <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=500&q=80');"></div>
+            <div class="card-corpo">
+                <h3>Alisamento Químico</h3>
+                <p>Redução de volume e relaxamento estruturado para alinhamento duradouro dos fios.</p>
+            </div>
+        </div>
+
+        <!-- 5. DESIGN DE SOBRANCELHA -->
+        <div class="card-servico">
+            <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1512864084360-7c0c4d0a0845?auto=format&fit=crop&w=500&q=80');"></div>
+            <div class="card-corpo">
+                <h3>Sobrancelha na Navalha</h3>
+                <p>Limpeza e marcação do contorno das sobrencelhas feitas na lâmina, valorizando o olhar.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+</body>
+</html>
